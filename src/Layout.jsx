@@ -1,7 +1,7 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { useState, useEffect } from "react";
-import { Menu, X, Instagram, MessageCircle, MapPin, ChevronLeft } from "lucide-react";
+import { Menu, X, Instagram, MessageCircle, MapPin, ChevronLeft, ExternalLink } from "lucide-react";
 import MobileBottomBar from "@/components/MobileBottomBar";
 import ChristmasDecor from "@/components/ChristmasDecor";
 import { useImageOptimization } from "@/hooks/useImageOptimization";
@@ -137,6 +137,10 @@ export default function Layout({ children, currentPageName }) {
                 {l.label}
               </Link>
           )}
+            <a href="https://pachadisco.com.ar" target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}
+              className="text-sm font-semibold tracking-widest uppercase py-2 text-gray-400 flex items-center gap-2">
+              pachadisco.com.ar <ExternalLink size={13} />
+            </a>
             {isAdmin && <Link to="/Admin" onClick={() => setMenuOpen(false)} className="text-sm font-semibold tracking-widest uppercase py-2 text-red-400">Panel de administración</Link>}
           </div>
         }
@@ -214,6 +218,10 @@ export default function Layout({ children, currentPageName }) {
               <div className="flex flex-wrap justify-center gap-3 md:gap-4 mb-1">
                 <Link to={createPageUrl("About")} className="text-gray-500 hover:text-gray-300 text-xs transition-colors">Sobre Nosotros</Link>
                 <Link to={createPageUrl("Contact")} className="text-gray-500 hover:text-gray-300 text-xs transition-colors">Contacto</Link>
+                <a href="https://pachadisco.com.ar" target="_blank" rel="noopener noreferrer"
+                  className="text-gray-500 hover:text-gray-300 text-xs transition-colors flex items-center gap-1">
+                  pachadisco.com.ar <ExternalLink size={10} />
+                </a>
                 <Link to={createPageUrl("Admin")} className="text-gray-700 hover:text-gray-500 text-xs transition-colors">Panel Admin</Link>
               </div>
               <div className="flex items-center gap-2 mt-1">
