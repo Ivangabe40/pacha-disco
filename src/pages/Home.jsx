@@ -1,7 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { base44 } from "@/api/base44Client";
 import HeroEvent from "@/components/events/HeroEvent";
-import IntroVideoFlyer from "@/components/IntroVideoFlyer";
 import { Calendar, ArrowRight } from "lucide-react";
 import UpcomingEventsBanner from "@/components/events/UpcomingEventsBanner";
 import { Link } from "react-router-dom";
@@ -56,7 +55,6 @@ export default function Home() {
 
   return (
     <div style={{ background: "#070707" }}>
-      <IntroVideoFlyer />
       <PullToRefresh onRefresh={loadEvents}>
         <div className="relative" style={{ background: "#070707" }}>
           {loadError && (
