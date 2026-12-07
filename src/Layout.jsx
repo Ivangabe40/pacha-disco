@@ -226,7 +226,11 @@ export default function Layout({ children, currentPageName }) {
               </div>
               <div className="flex items-center gap-2 mt-1">
                 
-                <span className="text-gray-600 text-xs">Desarrollado por Pacha Apps. 2026</span>
+                <span className="text-gray-600 text-xs">
+                  Desarrollado por{" "}
+                  <a href="https://ndtxuniverse.com" target="_blank" rel="noopener noreferrer"
+                    className="text-gray-500 hover:text-gray-300 transition-colors">ndtxuniverse.com</a>
+                </span>
               </div>
             </div>
           </div>
