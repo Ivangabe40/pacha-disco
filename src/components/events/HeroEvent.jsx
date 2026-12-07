@@ -5,7 +5,7 @@ import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { getDisplayDate, hasConfirmedEventTime } from "@/lib/eventDisplay";
 
-export default function HeroEvent({ event }) {
+export default function HeroEvent({ event, dayLabel }) {
   if (!event) return null;
   const date = getDisplayDate(event);
 
@@ -73,7 +73,7 @@ export default function HeroEvent({ event }) {
               style={{ background: "rgba(255,0,0,0.15)", border: "1px solid rgba(255,0,0,0.4)" }}>
               <Zap size={12} fill="#FF0000" style={{ color: "#FF0000" }} />
               <span className="text-xs font-bold tracking-widest uppercase font-condensed" style={{ color: "#FF0000" }}>
-                Próximo Evento
+                {dayLabel ? `Evento del ${dayLabel}` : "Próximo Evento"}
               </span>
             </div>
 

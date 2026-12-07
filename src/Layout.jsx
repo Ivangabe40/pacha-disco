@@ -3,13 +3,14 @@ import { createPageUrl } from "@/utils";
 import { useState, useEffect } from "react";
 import { Menu, X, Instagram, MessageCircle, MapPin, ChevronLeft } from "lucide-react";
 import MobileBottomBar from "@/components/MobileBottomBar";
+import ChristmasDecor from "@/components/ChristmasDecor";
 import { useImageOptimization } from "@/hooks/useImageOptimization";
 import { trackConversion } from "@/lib/adsConversion";
 import { useAuth } from "@/lib/AuthContext";
 
 const ROOT_ROUTES = new Set(["/", "/Home", "/Eventos", "/Escape", "/Gallery", "/Menu", "/About", "/Contact", "/Admin", "/configuracion", "/gestor-menu", "/MisCuenta", "/QR"]);
 
-const LOGO_RED = "https://media.base44.com/images/public/69ad4033370fdc9f9fe8b117/dbb6d658e_pacha-logo-nuevo.png";
+const LOGO_RED = "https://base44.app/api/apps/69ad4033370fdc9f9fe8b117/files/mp/public/69ad4033370fdc9f9fe8b117/cfe2787130f2c37fa72061738ae62060_pacha-logo-navidad.png";
 
 const navLinks = [
 { label: "Inicio", page: "Home" },
@@ -39,6 +40,7 @@ export default function Layout({ children, currentPageName }) {
 
   return (
     <div className="min-h-screen flex flex-col" suppressHydrationWarning style={{ background: "#070707", color: "#F0EBE3" }}>
+      <ChristmasDecor />
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap');
         body { font-family: 'Inter', sans-serif; background: #070707; }
@@ -60,8 +62,19 @@ export default function Layout({ children, currentPageName }) {
           backdropFilter: "blur(20px)",
           paddingTop: "env(safe-area-inset-top, 0px)"
         }}>
-        {/* Red top line */}
-        <div className="h-0.5 w-full" style={{ background: "linear-gradient(90deg, transparent, #FF0000 30%, #FF0000 70%, transparent)" }} />
+        {/* Línea navideña + guirnalda de luces */}
+        <div className="h-0.5 w-full" style={{ background: "linear-gradient(90deg, transparent, #C9A84C 20%, #FF0000 50%, #1E8E4E 80%, transparent)" }} />
+        <div
+          className="w-full"
+          style={{
+            height: 4,
+            backgroundImage:
+              "radial-gradient(circle, rgba(255,214,102,0.95) 1.6px, transparent 1.8px), radial-gradient(circle, rgba(30,142,78,0.85) 1.4px, transparent 1.6px)",
+            backgroundSize: "26px 4px, 26px 4px",
+            backgroundPosition: "0 0, 13px 0",
+            backgroundRepeat: "repeat-x",
+          }}
+        />
 
         <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between h-14 md:h-16">
           {/* Mobile: back button on sub-routes, logo otherwise */}

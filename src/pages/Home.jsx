@@ -1,13 +1,14 @@
 import { useState, useEffect, useCallback } from "react";
 import { base44 } from "@/api/base44Client";
 import HeroEvent from "@/components/events/HeroEvent";
+import SaturdaySlot from "@/components/events/SaturdaySlot";
 import { Calendar, ArrowRight } from "lucide-react";
 import UpcomingEventsBanner from "@/components/events/UpcomingEventsBanner";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { checkEventReminders } from "@/hooks/useEventReminder";
 import PastEventsCarousel from "@/components/events/PastEventsCarousel";
-import { getEventPhase } from "@/lib/eventDisplay";
+import { getEventPhase, getDisplayDate } from "@/lib/eventDisplay";
 import NovedadBanner from "@/components/NovedadBanner";
 import OperationInfo from "@/components/OperationInfo";
 import PullToRefresh from "@/components/PullToRefresh";
@@ -40,6 +41,10 @@ export default function Home() {
     .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
   const past = events.filter(e => ["finalizado", "cancelado"].includes(getEventPhase(e)));
   const featured = upcoming.find(e => e.is_featured) || upcoming[0];
+  // Viernes = evento actual destacado; Sábado = espacio propio con su evento.
+  const fridayEvent = upcoming.find(e => getDisplayDate(e).getDay() === 5);
+  const heroEvent = fridayEvent || featured;
+  const saturdayEvent = upcoming.find(e => getDisplayDate(e).getDay() === 6 && e.id !== heroEvent?.id) || null;
 
   if (loading) return (
     <div className="min-h-screen flex items-center justify-center" style={{ background: "#070707" }}>
@@ -66,7 +71,10 @@ export default function Home() {
           <NovedadBanner />
 
           {/* HERO — solo si hay próximos eventos */}
-          {featured && <HeroEvent event={featured} />}
+          {heroEvent && <HeroEvent event={heroEvent} dayLabel={fridayEvent ? "Viernes" : null} />}
+
+          {/* NOCHE DEL SÁBADO — espacio propio del evento del sábado */}
+          {upcoming.length > 0 && <SaturdaySlot event={saturdayEvent} />}
 
           {/* OPERACIÓN ACTUAL — información permanente */}
           <OperationInfo />

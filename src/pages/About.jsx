@@ -1,7 +1,7 @@
 import { base44 } from '@/api/base44Client';
 import { trackConversion } from "@/lib/adsConversion";
 
-const LOGO_GOLD = "https://media.base44.com/images/public/69ad4033370fdc9f9fe8b117/dbb6d658e_pacha-logo-nuevo.png";
+const LOGO_GOLD = "https://base44.app/api/apps/69ad4033370fdc9f9fe8b117/files/mp/public/69ad4033370fdc9f9fe8b117/cfe2787130f2c37fa72061738ae62060_pacha-logo-navidad.png";
 
 export default function About() {
   return (
