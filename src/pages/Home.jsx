@@ -40,10 +40,8 @@ export default function Home() {
   const upcoming = events.filter(e => ["proximo", "vigente"].includes(getEventPhase(e)))
     .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
   const past = events.filter(e => ["finalizado", "cancelado"].includes(getEventPhase(e)));
-  const featured = upcoming.find(e => e.is_featured) || upcoming[0];
-  // Viernes = evento actual destacado; Sábado = espacio propio con su evento.
-  const fridayEvent = upcoming.find(e => getDisplayDate(e).getDay() === 5);
-  const heroEvent = fridayEvent || featured;
+  // Evento principal = próximo destacado (o el más cercano). El sábado tiene su propio espacio.
+  const heroEvent = upcoming.find(e => e.is_featured) || upcoming[0];
   const saturdayEvent = upcoming.find(e => getDisplayDate(e).getDay() === 6 && e.id !== heroEvent?.id) || null;
 
   if (loading) return (
@@ -71,7 +69,7 @@ export default function Home() {
           <NovedadBanner />
 
           {/* HERO — solo si hay próximos eventos */}
-          {heroEvent && <HeroEvent event={heroEvent} dayLabel={fridayEvent ? "Viernes" : null} />}
+          {heroEvent && <HeroEvent event={heroEvent} />}
 
           {/* NOCHE DEL SÁBADO — espacio propio del evento del sábado */}
           {upcoming.length > 0 && <SaturdaySlot event={saturdayEvent} />}
