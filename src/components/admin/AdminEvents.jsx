@@ -4,8 +4,21 @@ import { uploadPublicFile } from "@/lib/uploadFile";
 import { Plus, Pencil, Trash2, Star, StarOff, Upload, X } from "lucide-react";
 import ImageSizeHint from "./ImageSizeHint";
 import AdminSelect from "./AdminSelect";
+import { getEventPhase } from "@/lib/eventDisplay";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
+
+// Activos y próximos primero (por fecha ascendente), después el resto (más reciente primero).
+const sortForPanel = (list) => {
+  const rank = (e) => (["proximo", "vigente"].includes(getEventPhase(e)) ? 0 : 1);
+  return [...list].sort((a, b) => {
+    const ra = rank(a), rb = rank(b);
+    if (ra !== rb) return ra - rb;
+    const ta = new Date(a.date).getTime() || 0;
+    const tb = new Date(b.date).getTime() || 0;
+    return ra === 0 ? ta - tb : tb - ta;
+  });
+};
 
 const emptyEvent = {
   title: "", date: "", description: "", genres: "", djs: "",
@@ -26,7 +39,7 @@ export default function AdminEvents() {
   const load = () => {
     setLoading(true);
     setLoadError(false);
-    return base44.entities.Event.list("-date").then(d => setEvents(d)).catch(() => setLoadError(true)).finally(() => setLoading(false));
+    return base44.entities.Event.list("-date").then(d => setEvents(sortForPanel(d))).catch(() => setLoadError(true)).finally(() => setLoading(false));
   };
   useEffect(() => { load(); }, []);
 
