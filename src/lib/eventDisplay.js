@@ -20,6 +20,7 @@ export function getDisplayDate(event) {
 //   cancelado → cancelado explícitamente
 export function getEventPhase(event, now = new Date()) {
   if (event.status === "cancelado") return "cancelado";
+  if (event.status === "finalizado") return "finalizado";
   const raw = new Date(event.date);
   if (isNaN(raw.getTime())) return "finalizado";
   const start = new Date(raw.getTime() - 30 * 60000);

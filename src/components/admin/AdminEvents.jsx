@@ -149,6 +149,7 @@ export default function AdminEvents() {
                 options={[
                   { value: "activo", label: "Activo" },
                   { value: "agotado", label: "Agotado" },
+                  { value: "finalizado", label: "Finalizado" },
                   { value: "cancelado", label: "Cancelado" },
                 ]}
                 className="py-2.5 rounded-xl"
